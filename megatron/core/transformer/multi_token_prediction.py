@@ -662,8 +662,7 @@ def process_mtp_loss(
     original_num_tokens = loss_mask.sum()
 
     fuse_linear_cross_entropy = (
-        config.cross_entropy_loss_fusion
-        and config.cross_entropy_fusion_impl == "linear"
+        config.cross_entropy_loss_fusion and config.cross_entropy_fusion_impl == "linear"
     )
     for mtp_layer_number in range(config.mtp_num_layers):
         mtp_labels, _ = roll_tensor(
@@ -679,9 +678,7 @@ def process_mtp_loss(
         )
         if fuse_linear_cross_entropy:
             mtp_loss = output_layer(
-                output_cross_entropy_loss=True,
-                labels=mtp_labels,
-                **output_layer_kwargs,
+                output_cross_entropy_loss=True, labels=mtp_labels, **output_layer_kwargs
             )
         else:
             mtp_logits, _ = output_layer(**output_layer_kwargs)
